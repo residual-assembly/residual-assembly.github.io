@@ -1,11 +1,18 @@
 # _From Imitation to Refinement_—Residual RL for Precise Visual Assembly
 
-This is the repository that contains source code for the [From Imitation to Refinement](https://residual-assembly.github.io).
+This is the repository that contains source code for the [From Imitation to Refinement](https://residual-assembly.github.io) homepage.
 
 If you find our work useful for your work please cite:
 
 ```
-
+@inproceedings{ankile2025imitation,
+  title={From imitation to refinement-residual rl for precise assembly},
+  author={Ankile, Lars and Simeonov, Anthony and Shenfeld, Idan and Torne, Marcel and Agrawal, Pulkit},
+  booktitle={2025 IEEE International Conference on Robotics and Automation (ICRA)},
+  pages={01--08},
+  year={2025},
+  organization={IEEE}
+}
 ```
 
 # Website License
