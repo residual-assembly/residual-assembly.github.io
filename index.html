@@ -4,10 +4,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="description"
-    content="Residual RL for Precise Assembly from RGB images with sim-to-real transfer by distillation.">
-  <meta name="keywords" content="Reinforcement Learning, Robot Learning, BC and RL">
+    content="ResiP: closed-loop residual RL over chunked visual imitation learning for precise assembly on FurnitureBench, with sim-to-real distillation (arXiv:2407.16677).">
+  <meta name="keywords"
+    content="ResiP, Residual Reinforcement Learning, Imitation Learning, Behavior Cloning, Diffusion Policy, Action Chunking, Precise Assembly, Sim-to-Real Distillation, FurnitureBench, Robot Learning">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>From Imitation to Refinement—Residual RL for Precise Assembly</title>
+  <link rel="canonical" href="https://residual-assembly.github.io/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ResiP">
+  <meta property="og:url" content="https://residual-assembly.github.io/">
+  <meta property="og:title" content="From Imitation to Refinement—Residual RL for Precise Assembly">
+  <meta property="og:description"
+    content="ResiP: closed-loop residual RL over chunked visual imitation learning for precise assembly on FurnitureBench, with sim-to-real distillation (arXiv:2407.16677).">
+  <meta property="og:image" content="https://residual-assembly.github.io/static/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt"
+    content="ResiP: From Imitation to Refinement — Residual RL for Precise Assembly schematic and real-world FurnitureBench assembly tasks">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="From Imitation to Refinement—Residual RL for Precise Assembly">
+  <meta name="twitter:description"
+    content="ResiP: closed-loop residual RL over chunked visual imitation learning for precise assembly on FurnitureBench, with sim-to-real distillation (arXiv:2407.16677).">
+  <meta name="twitter:image" content="https://residual-assembly.github.io/static/images/og-image.png">
+  <meta name="twitter:image:alt"
+    content="ResiP: From Imitation to Refinement — Residual RL for Precise Assembly schematic and real-world FurnitureBench assembly tasks">
+
+  <meta name="citation_title" content="From Imitation to Refinement—Residual RL for Precise Assembly">
+  <meta name="citation_author" content="Ankile, Lars">
+  <meta name="citation_author" content="Simeonov, Anthony">
+  <meta name="citation_author" content="Shenfeld, Idan">
+  <meta name="citation_author" content="Torne, Marcel">
+  <meta name="citation_author" content="Agrawal, Pulkit">
+  <meta name="citation_publication_date" content="2025/05/19">
+  <meta name="citation_conference_title" content="2025 IEEE International Conference on Robotics and Automation (ICRA)">
+  <meta name="citation_doi" content="10.1109/ICRA55743.2025.11127442">
+  <meta name="citation_arxiv_id" content="2407.16677">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2407.16677">
 
   <link rel="preconnect" href="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="./static/fonts/dm-sans-latin-normal.woff2" crossorigin>
@@ -15,10 +49,117 @@
   <link rel="preload" as="image" href="./static/posters/1_main_video.webp" fetchpriority="high">
 
   <link rel="stylesheet" href="./static/css/site.min.css?v=4">
-  <link rel="icon" href="./static/images/151621-chef-vector-hat-png-image-high-quality-2642634052.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon.png" sizes="96x96">
 
   <!-- Inline icons from Font Awesome Free (CC BY 4.0: https://fontawesome.com/license/free) -->
   <script defer src="./static/js/site.min.js?v=3"></script>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://residual-assembly.github.io/#paper",
+          "headline": "From Imitation to Refinement—Residual RL for Precise Assembly",
+          "name": "From Imitation to Refinement—Residual RL for Precise Assembly",
+          "alternateName": "ResiP",
+          "description": "ResiP: closed-loop residual RL over chunked visual imitation learning for precise assembly on FurnitureBench, with sim-to-real distillation (arXiv:2407.16677).",
+          "datePublished": "2025-05-19",
+          "url": "https://residual-assembly.github.io/",
+          "image": "https://residual-assembly.github.io/static/images/og-image.png",
+          "identifier": "arXiv:2407.16677",
+          "sameAs": [
+            "https://arxiv.org/abs/2407.16677",
+            "https://doi.org/10.48550/arXiv.2407.16677",
+            "https://doi.org/10.1109/ICRA55743.2025.11127442",
+            "https://huggingface.co/papers/2407.16677"
+          ],
+          "isAccessibleForFree": true,
+          "codeRepository": "https://github.com/ankile/robust-rearrangement",
+          "keywords": [
+            "ResiP",
+            "residual reinforcement learning",
+            "visual imitation learning",
+            "behavior cloning",
+            "diffusion policy",
+            "action chunking",
+            "precise robotic assembly",
+            "sim-to-real distillation",
+            "FurnitureBench",
+            "robot learning"
+          ],
+          "isPartOf": {
+            "@type": "PublicationEvent",
+            "name": "2025 IEEE International Conference on Robotics and Automation (ICRA)"
+          },
+          "author": [
+            {
+              "@type": "Person",
+              "name": "Lars Ankile",
+              "url": "https://ankile.com",
+              "affiliation": [
+                { "@type": "Organization", "name": "Massachusetts Institute of Technology" },
+                { "@type": "Organization", "name": "Improbable AI Lab" },
+                { "@type": "Organization", "name": "Harvard University" }
+              ]
+            },
+            {
+              "@type": "Person",
+              "name": "Anthony Simeonov",
+              "url": "https://anthonysimeonov.github.io/",
+              "affiliation": [
+                { "@type": "Organization", "name": "Massachusetts Institute of Technology" },
+                { "@type": "Organization", "name": "Improbable AI Lab" }
+              ]
+            },
+            {
+              "@type": "Person",
+              "name": "Idan Shenfeld",
+              "url": "https://idanshen.github.io/",
+              "affiliation": [
+                { "@type": "Organization", "name": "Massachusetts Institute of Technology" },
+                { "@type": "Organization", "name": "Improbable AI Lab" }
+              ]
+            },
+            {
+              "@type": "Person",
+              "name": "Marcel Torne",
+              "url": "https://marceltorne.github.io/",
+              "affiliation": [
+                { "@type": "Organization", "name": "Massachusetts Institute of Technology" },
+                { "@type": "Organization", "name": "Improbable AI Lab" }
+              ]
+            },
+            {
+              "@type": "Person",
+              "name": "Pulkit Agrawal",
+              "url": "https://people.csail.mit.edu/pulkitag/",
+              "affiliation": [
+                { "@type": "Organization", "name": "Massachusetts Institute of Technology" },
+                { "@type": "Organization", "name": "Improbable AI Lab" }
+              ]
+            }
+          ],
+          "video": {
+            "@id": "https://residual-assembly.github.io/#teaser-video"
+          }
+        },
+        {
+          "@type": "VideoObject",
+          "@id": "https://residual-assembly.github.io/#teaser-video",
+          "name": "From Imitation to Refinement—Residual RL for Precise Assembly (Overview Video)",
+          "description": "Overview of ResiP combining frozen action-chunked behavior cloning with closed-loop residual RL and sim-to-real distillation for precise FurnitureBench assembly tasks.",
+          "thumbnailUrl": "https://residual-assembly.github.io/static/posters/1_main_video.webp",
+          "contentUrl": "https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/website/1_main_video.m4v",
+          "embedUrl": "https://residual-assembly.github.io/#teaser",
+          "uploadDate": "2024-07-23T17:44:54Z",
+          "isFamilyFriendly": true
+        }
+      ]
+    }
+  </script>
 </head>
 
 <body>
@@ -43,7 +184,13 @@
             More Research
           </button>
           <div class="navbar-dropdown">
-            <a class="navbar-item" href="https://imitation-juicer.github.io" target="_blank" rel="noopener noreferrer">
+            <a class="navbar-item" href="https://mulligan.page/" target="_blank" rel="noopener noreferrer">
+              Mulligan
+            </a>
+            <a class="navbar-item" href="https://residual-offpolicy-rl.github.io/" target="_blank" rel="noopener noreferrer">
+              ResFiT
+            </a>
+            <a class="navbar-item" href="https://imitation-juicer.github.io/" target="_blank" rel="noopener noreferrer">
               JUICER
             </a>
             <a class="navbar-item" href="https://diffusion-ppo.github.io/" target="_blank" rel="noopener noreferrer">
@@ -785,6 +932,32 @@
         </p>
       </div>
 
+    </div>
+  </section>
+
+
+  <section class="section section-cv" id="related-work-group">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3">Related work from our group</h2>
+      <div class="content has-text-justified">
+        <ul>
+          <li>
+            <strong><a href="https://residual-offpolicy-rl.github.io/" target="_blank" rel="noopener noreferrer">ResFiT</a></strong>
+            (<a href="https://arxiv.org/abs/2509.19301" target="_blank" rel="noopener noreferrer">arXiv:2509.19301</a>) —
+            extends ResiP's residual RL paradigm to real-world off-policy RL finetuning of behavior cloning policies directly on a 29-DoF humanoid with dexterous hands.
+          </li>
+          <li>
+            <strong><a href="https://mulligan.page/" target="_blank" rel="noopener noreferrer">Mulligan</a></strong>
+            (<a href="https://arxiv.org/abs/2610.05882" target="_blank" rel="noopener noreferrer">arXiv:2610.05882</a>) —
+            addresses the complementary data-collection bottleneck for precise insertion tasks via failure-directed initial-state sampling, counterfactual demonstrations, and value-based reranking (HiL-IDQL).
+          </li>
+          <li>
+            <strong><a href="https://imitation-juicer.github.io/" target="_blank" rel="noopener noreferrer">JUICER</a></strong>
+            (<a href="https://arxiv.org/abs/2404.03729" target="_blank" rel="noopener noreferrer">arXiv:2404.03729</a>) —
+            data-efficient trajectory augmentation for robotic imitation learning on FurnitureBench assembly tasks.
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 
