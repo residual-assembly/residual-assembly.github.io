@@ -370,11 +370,6 @@ a.navbar-item:hover,
   padding: 3rem 1.5rem;
 }
 
-.section-cv {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 700px;
-}
-
 .container {
   flex-grow: 1;
   margin: 0 auto;
