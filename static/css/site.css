@@ -322,7 +322,8 @@ a.navbar-item:hover,
   }
 
   .navbar-item.has-dropdown.is-hoverable:hover .navbar-dropdown,
-  .navbar-item.has-dropdown.is-hoverable:focus-within .navbar-dropdown {
+  .navbar-item.has-dropdown.is-hoverable:focus-within .navbar-dropdown,
+  .navbar-item.has-dropdown.is-open .navbar-dropdown {
     display: block;
   }
 }

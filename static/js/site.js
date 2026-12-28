@@ -9,6 +9,22 @@
     });
   }
 
+  const dropdown = document.querySelector(".navbar-item.has-dropdown");
+  const dropdownBtn = dropdown ? dropdown.querySelector("button.navbar-link") : null;
+  if (dropdown && dropdownBtn) {
+    dropdownBtn.addEventListener("click", () => {
+      const open = dropdown.classList.toggle("is-open");
+      dropdownBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && dropdown.classList.contains("is-open")) {
+        dropdown.classList.remove("is-open");
+        dropdownBtn.setAttribute("aria-expanded", "false");
+        dropdownBtn.focus();
+      }
+    });
+  }
+
   const videos = Array.from(document.querySelectorAll("video"));
   if (!videos.length) return;
 
@@ -64,6 +80,7 @@
       promise.then(
         () => {
           if (state.playingPromise === promise) state.playingPromise = null;
+          state.abortRetries = 0;
           if (
             (!state.wantPlay || !state.isIntersecting || document.hidden || state.userPaused) &&
             !video.paused
@@ -79,12 +96,14 @@
           if (
             err &&
             err.name === "AbortError" &&
+            state.abortRetries < 2 &&
             state.wantPlay &&
             state.isIntersecting &&
             !document.hidden &&
             !state.userPaused &&
             video.paused
           ) {
+            state.abortRetries += 1;
             queueMicrotask(() => requestPlay(video));
           }
         }
@@ -102,6 +121,7 @@
       wantPlay: false,
       playingPromise: null,
       pendingProgrammaticPauses: 0,
+      abortRetries: 0,
       userPaused: false,
     });
 
@@ -171,6 +191,7 @@
         if (!state) return;
         state.isIntersecting = entry.isIntersecting;
         if (entry.isIntersecting) {
+          state.abortRetries = 0;
           requestPlay(video);
         } else {
           pauseProgrammatically(video);
