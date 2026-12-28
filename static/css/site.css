@@ -218,6 +218,15 @@ pre code {
   position: relative;
 }
 
+button.navbar-link {
+  background: transparent;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
 a.navbar-item:hover,
 .navbar-link:hover {
   background-color: #fafafa;

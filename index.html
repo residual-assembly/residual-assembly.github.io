@@ -14,10 +14,11 @@
   <link rel="preload" as="font" type="font/woff2" href="./static/fonts/noto-sans-latin-normal.woff2" crossorigin>
   <link rel="preload" as="image" href="./static/posters/1_main_video.webp" fetchpriority="high">
 
-  <link rel="stylesheet" href="./static/css/site.min.css">
+  <link rel="stylesheet" href="./static/css/site.min.css?v=2">
   <link rel="icon" href="./static/images/151621-chef-vector-hat-png-image-high-quality-2642634052.png">
 
-  <script defer src="./static/js/site.min.js"></script>
+  <!-- Inline icons from Font Awesome Free (CC BY 4.0: https://fontawesome.com/license/free) -->
+  <script defer src="./static/js/site.min.js?v=2"></script>
 </head>
 
 <body>
@@ -38,9 +39,9 @@
         </a>
 
         <div class="navbar-item has-dropdown is-hoverable">
-          <a class="navbar-link" href="#BibTeX">
+          <button type="button" class="navbar-link" aria-haspopup="true">
             More Research
-          </a>
+          </button>
           <div class="navbar-dropdown">
             <a class="navbar-item" href="https://imitation-juicer.github.io" target="_blank" rel="noopener noreferrer">
               JUICER
@@ -208,10 +209,7 @@
       </div>
 
       <video muted loop playsinline preload="none" data-poster="./static/posters/2_scaling_plots.webp" width="1280"
-        height="720" style="aspect-ratio: 1280 / 720;">
-        <source data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/website/2_scaling_plots.m4v"
-          type="video/mp4">
-      </video>
+        height="720" style="aspect-ratio: 1280 / 720;" data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/website/2_scaling_plots.m4v"></video>
 
       <div class="spacer-lg"></div>
 
@@ -251,11 +249,7 @@
       </div>
 
       <video muted loop playsinline preload="none" data-poster="./static/posters/4_result_bar_chart.webp" width="1280"
-        height="720" style="aspect-ratio: 1280 / 720;">
-        <source
-          data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/website/4_result_bar_chart.m4v"
-          type="video/mp4">
-      </video>
+        height="720" style="aspect-ratio: 1280 / 720;" data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/website/4_result_bar_chart.m4v"></video>
 
       <div class="spacer-lg"></div>
 
@@ -269,11 +263,7 @@
       </div>
 
       <video muted loop playsinline preload="none" data-poster="./static/posters/5_peg_hole_side_by_side.webp" width="1280"
-        height="720" style="aspect-ratio: 1280 / 720;">
-        <source
-          data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/website/5_peg_hole_side_by_side.m4v"
-          type="video/mp4">
-      </video>
+        height="720" style="aspect-ratio: 1280 / 720;" data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/website/5_peg_hole_side_by_side.m4v"></video>
 
       <div class="spacer-lg"></div>
 
@@ -295,11 +285,7 @@
       <!-- make centered div-->
       <div class="content has-text-centered is-full-width">
         <video muted loop playsinline preload="none" data-poster="./static/posters/6_residual_see_through.webp" width="960"
-          height="720" class="media-80" style="aspect-ratio: 960 / 720;">
-          <source
-            data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/website/6_residual_see_through.m4v"
-            type="video/mp4">
-        </video>
+          height="720" class="media-80" style="aspect-ratio: 960 / 720;" data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/website/6_residual_see_through.m4v"></video>
       </div>
 
       <div class="spacer-lg"></div>
@@ -328,22 +314,14 @@
           <h3 class="title is-5">Real demos only</h3>
           <div class="content has-text-centered is-full-width">
             <video muted loop playsinline preload="none" data-poster="./static/posters/3_40_real.webp" width="960"
-              height="720" style="aspect-ratio: 960 / 720;">
-              <source
-                data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/website/real/3_40_real.mp4"
-                type="video/mp4">
-            </video>
+              height="720" style="aspect-ratio: 960 / 720;" data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/website/real/3_40_real.mp4"></video>
           </div>
         </div>
         <div class="column is-full-width">
           <h3 class="title is-5">Real demos + ResiP distillation</h3>
           <div class="content has-text-centered is-full-width">
             <video muted loop playsinline preload="none" data-poster="./static/posters/3_40_real_350_sim.webp" width="960"
-              height="720" style="aspect-ratio: 960 / 720;">
-              <source
-                data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/website/real/3_40_real_350_sim.mp4"
-                type="video/mp4">
-            </video>
+              height="720" style="aspect-ratio: 960 / 720;" data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/website/real/3_40_real_350_sim.mp4"></video>
           </div>
         </div>
       </div>
@@ -358,22 +336,14 @@
           <h3 class="title is-5">Real demos + ResiP distillation</h3>
           <div class="content has-text-centered is-full-width">
             <video muted loop playsinline preload="none" data-poster="./static/posters/7_lamp_40_real_400_sim_1x_1.webp"
-              width="960" height="720" style="aspect-ratio: 960 / 720;">
-              <source
-                data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/website/real/7_lamp_40_real_400_sim_1x_1.mp4"
-                type="video/mp4">
-            </video>
+              width="960" height="720" style="aspect-ratio: 960 / 720;" data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/website/real/7_lamp_40_real_400_sim_1x_1.mp4"></video>
           </div>
         </div>
         <div class="column is-full-width">
           <h3 class="title is-5">Real demos + ResiP distillation</h3>
           <div class="content has-text-centered is-full-width">
             <video muted loop playsinline preload="none" data-poster="./static/posters/7_lamp_40_real_400_sim_1x_2.webp"
-              width="960" height="720" style="aspect-ratio: 960 / 720;">
-              <source
-                data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/website/real/7_lamp_40_real_400_sim_1x_2.mp4"
-                type="video/mp4">
-            </video>
+              width="960" height="720" style="aspect-ratio: 960 / 720;" data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/website/real/7_lamp_40_real_400_sim_1x_2.mp4"></video>
           </div>
         </div>
       </div>
@@ -388,22 +358,14 @@
           <h3 class="title is-5">Real demos only</h3>
           <div class="content has-text-centered is-full-width">
             <video muted loop playsinline preload="none" data-poster="./static/posters/5_black_40_real_explanation.webp"
-              width="960" height="720" style="aspect-ratio: 960 / 720;">
-              <source
-                data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/website/real/5_black_40_real_explanation.mp4"
-                type="video/mp4">
-            </video>
+              width="960" height="720" style="aspect-ratio: 960 / 720;" data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/website/real/5_black_40_real_explanation.mp4"></video>
           </div>
         </div>
         <div class="column is-full-width">
           <h3 class="title is-5">Real demos + ResiP distillation</h3>
           <div class="content has-text-centered is-full-width">
             <video muted loop playsinline preload="none" data-poster="./static/posters/6_black_40_real_400_sim.webp"
-              width="960" height="720" style="aspect-ratio: 960 / 720;">
-              <source
-                data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/website/real/6_black_40_real_400_sim.mp4"
-                type="video/mp4">
-            </video>
+              width="960" height="720" style="aspect-ratio: 960 / 720;" data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/website/real/6_black_40_real_400_sim.mp4"></video>
           </div>
         </div>
       </div>
@@ -434,22 +396,14 @@
           <h3 class="title is-5">BC from 50 human demonstrations</h3>
           <div class="content has-text-centered is-full-width">
             <video muted loop playsinline preload="none" data-poster="./static/posters/uncut_1k_bc.webp" width="320"
-              height="240" style="aspect-ratio: 320 / 240;">
-              <source
-                data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/uncut_rollouts/one_leg_low/uncut_1k_bc.mp4"
-                type="video/mp4">
-            </video>
+              height="240" style="aspect-ratio: 320 / 240;" data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/uncut_rollouts/one_leg_low/uncut_1k_bc.mp4"></video>
           </div>
         </div>
         <div class="column is-full-width">
           <h3 class="title is-5">BC fine-tuned with residual</h3>
           <div class="content has-text-centered is-full-width">
             <video muted loop playsinline preload="none" data-poster="./static/posters/uncut_1k_rppo.webp" width="320"
-              height="240" style="aspect-ratio: 320 / 240;">
-              <source
-                data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/uncut_rollouts/one_leg_low/uncut_1k_rppo.mp4"
-                type="video/mp4">
-            </video>
+              height="240" style="aspect-ratio: 320 / 240;" data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/uncut_rollouts/one_leg_low/uncut_1k_rppo.mp4"></video>
           </div>
         </div>
       </div>
@@ -462,22 +416,14 @@
           <h3 class="title is-5">BC from 50 human demonstrations</h3>
           <div class="content has-text-centered is-full-width">
             <video muted loop playsinline preload="none" data-poster="./static/posters/uncut_1k_rt_med_bc.webp" width="320"
-              height="240" style="aspect-ratio: 320 / 240;">
-              <source
-                data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/uncut_rollouts/round_table_med/uncut_1k_rt_med_bc.mp4"
-                type="video/mp4">
-            </video>
+              height="240" style="aspect-ratio: 320 / 240;" data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/uncut_rollouts/round_table_med/uncut_1k_rt_med_bc.mp4"></video>
           </div>
         </div>
         <div class="column is-full-width">
           <h3 class="title is-5">BC fine-tuned with residual</h3>
           <div class="content has-text-centered is-full-width">
             <video muted loop playsinline preload="none" data-poster="./static/posters/uncut_1k_rt_med_rppo.webp" width="320"
-              height="240" style="aspect-ratio: 320 / 240;">
-              <source
-                data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/uncut_rollouts/round_table_med/uncut_1k_rt_med_rppo.mp4"
-                type="video/mp4">
-            </video>
+              height="240" style="aspect-ratio: 320 / 240;" data-src="https://iai-robust-rearrangement.s3.us-east-2.amazonaws.com/videos/uncut_rollouts/round_table_med/uncut_1k_rt_med_rppo.mp4"></video>
           </div>
         </div>
       </div>
@@ -576,10 +522,7 @@
               <h3 class="title is-5">Corrections during insertion</h3>
               <div class="content has-text-centered is-full-width">
                 <video muted loop playsinline preload="none" data-poster="./static/posters/place_seq3.webp" width="1920"
-                  height="1440" style="aspect-ratio: 1920 / 1440;">
-                  <source data-src="https://robust-rearrangement-videos.s3.amazonaws.com/place_seq3.mp4"
-                    type="video/mp4">
-                </video>
+                  height="1440" style="aspect-ratio: 1920 / 1440;" data-src="https://robust-rearrangement-videos.s3.amazonaws.com/place_seq3.mp4"></video>
                 <p>The peg comes down a bit to the right of the hole, and the base policy tries pushing the peg down,
                   while the residual corrects the position so the insertion is successful.</p>
               </div>
@@ -588,10 +531,7 @@
               <h3 class="title is-5">Corrections during grasping</h3>
               <div class="content has-text-centered is-full-width">
                 <video muted loop playsinline preload="none" data-poster="./static/posters/grasp_seq3.webp" width="640"
-                  height="480" style="aspect-ratio: 640 / 480;">
-                  <source data-src="https://robust-rearrangement-videos.s3.amazonaws.com/grasp_seq3.mp4"
-                    type="video/mp4">
-                </video>
+                  height="480" style="aspect-ratio: 640 / 480;" data-src="https://robust-rearrangement-videos.s3.amazonaws.com/grasp_seq3.mp4"></video>
                 <p>The base policy tries to go down with the peg too deep in the gripper, which would probably have
                   caused a colision between the right finger and the other peg. The residual pushes the gripper back so
                   that it can get the peg between the fingers without collision.</p>
@@ -870,7 +810,7 @@
     <div class="container">
       <div class="content has-text-centered">
         <a class="icon-link" href="https://arxiv.org/abs/2407.16677" target="_blank" rel="noopener noreferrer"
-          aria-label="Paper PDF">
+          aria-label="Paper on arXiv">
           <svg viewBox="0 0 512 512" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M64 464l48 0 0 48-48 0c-35.3 0-64-28.7-64-64L0 64C0 28.7 28.7 0 64 0L229.5 0c17 0 33.3 6.7 45.3 18.7l90.5 90.5c12 12 18.7 28.3 18.7 45.3L384 304l-48 0 0-144-80 0c-17.7 0-32-14.3-32-32l0-80L64 48c-8.8 0-16 7.2-16 16l0 384c0 8.8 7.2 16 16 16zM176 352l32 0c30.9 0 56 25.1 56 56s-25.1 56-56 56l-16 0 0 32c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-48 0-80c0-8.8 7.2-16 16-16zm32 80c13.3 0 24-10.7 24-24s-10.7-24-24-24l-16 0 0 48 16 0zm96-80l32 0c26.5 0 48 21.5 48 48l0 64c0 26.5-21.5 48-48 48l-32 0c-8.8 0-16-7.2-16-16l0-128c0-8.8 7.2-16 16-16zm32 128c8.8 0 16-7.2 16-16l0-64c0-8.8-7.2-16-16-16l-16 0 0 96 16 0zm80-112c0-8.8 7.2-16 16-16l48 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-32 0 0 32 32 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-32 0 0 48c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-64 0-64z"/></svg>
         </a>
         <a class="icon-link external-link" href="https://github.com/ankile" target="_blank" rel="noopener noreferrer"

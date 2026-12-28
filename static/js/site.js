@@ -22,14 +22,21 @@
       video.poster = video.dataset.poster;
       video.removeAttribute("data-poster");
     }
+    let changed = false;
+    if (video.dataset.src) {
+      video.src = video.dataset.src;
+      video.removeAttribute("data-src");
+      changed = true;
+    }
     const sources = video.querySelectorAll("source[data-src]");
     if (sources.length) {
       sources.forEach((srcEl) => {
         srcEl.src = srcEl.dataset.src;
         srcEl.removeAttribute("data-src");
       });
-      video.load();
+      changed = true;
     }
+    if (changed) video.load();
   }
 
   function pauseProgrammatically(video) {
@@ -38,9 +45,8 @@
     state.wantPlay = false;
     state.gen += 1;
     if (video.paused) return;
-    state.programmaticPause = true;
+    state.pendingProgrammaticPauses += 1;
     video.pause();
-    state.programmaticPause = false;
   }
 
   function requestPlay(video) {
@@ -62,29 +68,40 @@
             (!state.wantPlay || !state.isIntersecting || document.hidden || state.userPaused) &&
             !video.paused
           ) {
-            state.programmaticPause = true;
+            state.pendingProgrammaticPauses += 1;
             video.pause();
-            state.programmaticPause = false;
           } else if (myGen !== state.gen && state.wantPlay && video.paused) {
             requestPlay(video);
           }
         },
-        () => {
+        (err) => {
           if (state.playingPromise === promise) state.playingPromise = null;
+          if (
+            err &&
+            err.name === "AbortError" &&
+            state.wantPlay &&
+            state.isIntersecting &&
+            !document.hidden &&
+            !state.userPaused &&
+            video.paused
+          ) {
+            queueMicrotask(() => requestPlay(video));
+          }
         }
       );
     }
   }
 
   videos.forEach((video) => {
-    const hasDeferredSource = video.querySelector("source[data-src]") !== null;
+    const hasDeferredSource =
+      Boolean(video.dataset.src) || video.querySelector("source[data-src]") !== null;
     states.set(video, {
       gen: 0,
       hydrated: !hasDeferredSource && !video.dataset.poster,
       isIntersecting: false,
       wantPlay: false,
       playingPromise: null,
-      programmaticPause: false,
+      pendingProgrammaticPauses: 0,
       userPaused: false,
     });
 
@@ -92,10 +109,7 @@
       const state = states.get(video);
       if (!state) return;
       if (!state.isIntersecting || document.hidden) {
-        state.wantPlay = false;
-        state.programmaticPause = true;
-        video.pause();
-        state.programmaticPause = false;
+        pauseProgrammatically(video);
         return;
       }
       state.userPaused = false;
@@ -104,17 +118,36 @@
     video.addEventListener("pause", () => {
       const state = states.get(video);
       if (!state) return;
-      if (!state.programmaticPause && state.isIntersecting && !document.hidden && !video.ended) {
+      if (state.pendingProgrammaticPauses > 0) {
+        state.pendingProgrammaticPauses -= 1;
+        return;
+      }
+      if (state.isIntersecting && !document.hidden && !video.ended) {
         state.userPaused = true;
       }
     });
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      videos.forEach((video) => pauseProgrammatically(video));
+    } else {
+      videos.forEach((video) => {
+        const state = states.get(video);
+        if (state && state.isIntersecting && !state.userPaused) {
+          requestPlay(video);
+        }
+      });
+    }
   });
 
   if (!("IntersectionObserver" in window)) {
     videos.forEach((video) => {
       const state = states.get(video);
       state.isIntersecting = true;
-      requestPlay(video);
+      if (!document.hidden) {
+        requestPlay(video);
+      }
     });
     return;
   }
@@ -153,18 +186,5 @@
       hydrateObserver.observe(video);
     }
     playObserver.observe(video);
-  });
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      videos.forEach((video) => pauseProgrammatically(video));
-    } else {
-      videos.forEach((video) => {
-        const state = states.get(video);
-        if (state && state.isIntersecting && !state.userPaused) {
-          requestPlay(video);
-        }
-      });
-    }
   });
 })();
